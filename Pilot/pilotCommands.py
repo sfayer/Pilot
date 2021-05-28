@@ -227,6 +227,9 @@ class InstallDIRAC(CommandBase):
       self.exitWithError(retCode)
     self.log.info("%s completed successfully" % self.installScriptName)
 
+    # Remove the xrootd fork setting from the installed bashrc
+    self.executeAndGetOutput("sed -e '/XRD_RUNFORKHANDLER/d' -i bashrc", self.pp.installEnv)
+
     # Parsing the bashrc then adding its content to the installEnv
     # at this point self.pp.installEnv may still coincide with os.environ
     retCode, output = self.executeAndGetOutput('bash -c "source bashrc && env"', self.pp.installEnv)
