@@ -465,7 +465,9 @@ class ConfigureBasics(CommandBase):
 
         if self.pp.debugFlag:
             self.cfg.append("-ddd")
+        print("In ConfigureBasics Exec")
         if self.pp.localConfigFile:
+            print("UPDATING ENV...")
             self.cfg.append("-O %s" % self.pp.localConfigFile)  # here, only as output
             # Make sure that this configuration is available in the user job environment
             os.environ["DIRACSYSCONFIG"] = os.path.realpath(self.pp.localConfigFile)
